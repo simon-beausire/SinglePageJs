@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Snake</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Rubik:wght@400;500;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="hud">
+        <h1>SNAKE</h1>
+        <div class="score-card">
+          <span>Score</span>
+          <strong id="score">0</strong>
+        </div>
+        <div class="score-card">
+          <span>Meilleur</span>
+          <strong id="best-score">0</strong>
+        </div>
+      </header>
+
+      <section class="board-area">
+        <div id="grille"></div>
+
+        <div id="menu" class="overlay visible" role="dialog" aria-modal="true">
+          <div class="panel">
+            <h2>Prêt à jouer ?</h2>
+            <p>Mange les pommes, grandis et évite les murs.</p>
+            <form id="start-form">
+              <label for="player-name">Nom du joueur</label>
+              <input
+                id="player-name"
+                name="playerName"
+                type="text"
+                maxlength="24"
+                required
+              />
+
+              <label for="grid-size">Taille de la grille</label>
+              <select id="grid-size" name="gridSize"></select>
+
+              <label for="mod-select">Mod de jeu</label>
+              <select id="mod-select" name="mod">
+                <option value="classic" selected>Classique</option>
+                <option value="multi">Multi-pommes (x3)</option>
+              </select>
+              <button type="submit" id="start-btn" class="main-btn">
+                Lancer la partie
+              </button>
+            </form>
+
+            <div class="leaderboard">
+              <h3>Top 3</h3>
+              <ol id="leaderboard-list"></ol>
+            </div>
+          </div>
+        </div>
+
+        <div id="game-over" class="overlay" role="dialog" aria-modal="true">
+          <div class="panel">
+            <h2>Game Over</h2>
+            <p>Ton score: <strong id="final-score">0</strong></p>
+            <button id="restart-btn" class="main-btn">Rejouer</button>
+            <button id="menu-btn" class="secondary-btn">Retour au menu</button>
+          </div>
+        </div>
+
+        <div id="victory" class="overlay" role="dialog" aria-modal="true">
+          <div class="panel">
+            <h2>Victoire</h2>
+            <p>Tu as rempli toute la grille.</p>
+            <p>Ton score: <strong id="victory-score">0</strong></p>
+            <button id="victory-restart-btn" class="main-btn">Rejouer</button>
+            <button id="victory-menu-btn" class="secondary-btn">
+              Retour au menu
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <p class="help">Contrôles: flèches du clavier</p>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>
